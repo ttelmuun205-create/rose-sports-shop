@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Sports | Premium Cyber Athletics</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --neon-rose: #ff007f;
+            --neon-cyan: #00f0ff;
+            --dark-bg: #0a0a0e;
+            --card-bg: #13131a;
+            --text-light: #ffffff;
+            --text-gray: #828293;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: rgba(10, 10, 14, 0.95);
+            border-bottom: 1px solid rgba(255, 0, 127, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.4);
+        }
+
+        .logo span {
+            color: var(--neon-rose);
+            text-shadow: 0 0 15px var(--neon-rose);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--text-gray);
+        }
+
+        .cart-icon-container {
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--neon-cyan);
+            color: var(--dark-bg);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--neon-cyan);
+            display: none;
+        }
+
+        /* Filter Controls */
+        .shop-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 40px 20px 20px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-gray);
+            padding: 10px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--neon-rose);
+            color: var(--neon-rose);
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.3);
+        }
+
+        /* Products Display Grid */
+        .catalog-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 8% 80px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .item-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .item-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.15);
+        }
+
+        .item-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(13, 13, 17, 0.85);
+            border: 1px solid var(--neon-rose);
+            color: var(--neon-rose);
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .item-card:hover .image-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .item-info {
+            padding: 25px;
+            text-align: left;
+        }
+
+        .item-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .item-category {
+            color: var(--text-gray);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .item-price {
+            color: var(--neon-cyan);
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+
+        .action-btn {
+            background: var(--neon-rose);
+            color: #fff;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #fff;
+            color: var(--neon-rose);
+            box-shadow: 0 0 20px #fff;
+            transform: scale(1.1);
+        }
+
+        /* Cart Slider Drawer UI */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -380px;
+            width: 380px;
+            height: 100vh;
+            background-color: #0d0d12;
+            border-left: 1px solid rgba(255, 0, 127, 0.2);
+            box-shadow: -10px 0 40px rgba(0,0,0,0.6);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .cart-drawer.open { right: 0; }
+
+        .cart-header {
+            padding: 30px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h2 {
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            color: var(--neon-rose);
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .cart-items-box {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .cart-img { width: 70px; height: 70px; object-fit: cover; border-radius: 6px; }
+
+        .cart-details { flex: 1; }
+
+        .cart-details h4 { font-size: 0.95rem; margin-bottom: 4px; }
+
+        .cart-details p { color: var(--neon-cyan); font-weight: 700; font-size: 0.9rem; }
+
+        .qty-controls { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+
+        .qty-input-btn {
+            background: rgba(255,255,255,0.08);
+            border: none;
+            color: #fff;
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .trash-btn { background: none; border: none; color: #ff3b30; cursor: pointer; margin-left: auto; }
+
+        .cart-footer { padding: 30px 24px; background: #07070a; border-top: 1px solid rgba(255,255,255,0.05); }
+
+        .total-wrapper { display: flex; justify-content: space-between; font-size: 1.2rem; margin-bottom: 20px; font-weight: bold;}
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--neon-cyan);
+            color: var(--dark-bg);
+            border: none;
+            padding: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+        }
+
+        .empty-text { text-align: center; color: var(--text-gray); margin-top: 40px; font-style: italic; }
+
+        /* Footer */
+        footer {
+            background-color: #050507;
+            color: var(--text-gray);
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255, 0, 127, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .cart-drawer { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Rose<span>Sports</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Men</a></li>
+            <li><a href="about.html">Women</a></li>
+            <li><a href="home.html">Home</a></li>
+        </ul>
+        <div class="nav-icons">
+            <i class="fas fa-search"></i>
+            <div class="cart-icon-container" id="open-cart-trigger">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-badge" id="cart-counter">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="shop-controls">
+        <button class="filter-btn active" onclick="filterItems('all')">All Gear</button>
+        <button class="filter-btn" onclick="filterItems('footwear')">Footwear</button>
+        <button class="filter-btn" onclick="filterItems('apparel')">Apparel</button>
+        <button class="filter-btn" onclick="filterItems('equipment')">Equipment</button>
+    </div>
+
+    <main class="catalog-container">
+        <div class="product-grid" id="product-grid-target">
+            </div>
+    </main>
+
+    <div class="cart-drawer" id="sidebar-cart">
+        <div class="cart-header">
+            <h2>Your Bag</h2>
+            <button class="close-cart" id="close-cart-trigger"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items-box" id="cart-items-box">
+            <p class="empty-text">Your bag is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-wrapper">
+                <span>Subtotal</span>
+                <span id="price-total">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="alert('Launching secure checkout...')">Secure Checkout</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Rose Sports Shop. Engineered for performance.</p>
+    </footer>
+
+    <script>
+        // Catalog Database
+        const productsDatabase = [
+            { id: "rose-01", name: "Neon Aero-Run V2", price: 145.00, category: "footwear", tag: "Best Seller", img: "/Users/cyber24/Desktop/images (10).jpeg" },
+            { id: "rose-02", name: "Cyber Stealth Hoodie", price: 75.00, category: "apparel", tag: "New Drop", img: "/Users/cyber24/Desktop/images (11).jpeg" },
+            { id: "rose-03", name: "Hyper-Grip Boxing Boots", price: 120.00, category: "footwear", tag: "Pro Tier", img: "/Users/cyber24/Desktop/images (12).jpeg" },
+            { id: "rose-04", name: "Matte-Hex Dumbbell Set", price: 99.00, category: "equipment", tag: "Essential", img: "/Users/cyber24/Desktop/images (13).jpeg" },
+            { id: "rose-05", name: "Alpha Compression Tee", price: 45.00, category: "apparel", tag: "Tech-Weave", img: "/Users/cyber24/Desktop/images (14).jpeg" },
+            { id: "rose-06", name: "Phantom Training Matrix Pad", price: 65.00, category: "equipment", tag: "Limited", img: "/Users/cyber24/Desktop/images (15).jpeg" }
+        ];
+
+        let cartRegistry = [];
+
+        // UI Target nodes
+        const gridContainer = document.getElementById('product-grid-target');
+        const cartDrawer = document.getElementById('sidebar-cart');
+        const openCartTrigger = document.getElementById('open-cart-trigger');
+        const closeCartTrigger = document.getElementById('close-cart-trigger');
+        const cartItemsBox = document.getElementById('cart-items-box');
+        const priceTotalDisplay = document.getElementById('price-total');
+        const cartCounter = document.getElementById('cart-counter');
+
+        // Draw Store Elements
+        function generateCatalog(items) {
+            gridContainer.innerHTML = '';
+            items.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = `item-card`;
+                card.innerHTML = `
+                    <span class="item-tag">${prod.tag}</span>
+                    <div class="image-wrapper">
+                        <img src="${prod.img}" alt="${prod.name}">
+                    </div>
+                    <div class="item-info">
+                        <h3>${prod.name}</h3>
+                        <div class="item-category">${prod.category}</div>
+                        <div class="item-footer">
+                            <span class="item-price">$${prod.price.toFixed(2)}</span>
+                            <button class="action-btn" onclick="addToCart('${prod.id}')"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                `;
+                gridContainer.appendChild(card);
+            });
+        }
+
+        // Live Dynamic Filtering Action
+        window.filterItems = function(categoryQuery) {
+            // Update Active Tab UI
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if(categoryQuery === 'all') {
+                generateCatalog(productsDatabase);
+            } else {
+                const subset = productsDatabase.filter(p => p.category === categoryQuery);
+                generateCatalog(subset);
+            }
+        }
+
+        // Drawer Event assignments
+        openCartTrigger.addEventListener('click', () => cartDrawer.classList.add('open'));
+        closeCartTrigger.addEventListener('click', () => cartDrawer.classList.remove('open'));
+
+        // Cart Actions Core
+        window.addToCart = function(productId) {
+            const productMatch = productsDatabase.find(p => p.id === productId);
+            const entryExists = cartRegistry.find(entry => entry.id === productId);
+
+            if(entryExists) {
+                entryExists.quantity += 1;
+            } else {
+                cartRegistry.push({ ...productMatch, quantity: 1 });
+            }
+
+            renderCartChanges();
+            cartDrawer.classList.add('open');
+        }
+
+        window.alterQty = function(id, balanceShift) {
+            const item = cartRegistry.find(i => i.id === id);
+            if(item) {
+                item.quantity += balanceShift;
+                if(item.quantity <= 0) {
+                    dropCartItem(id);
+                } else {
+                    renderCartChanges();
+                }
+            }
+        }
+
+        window.dropCartItem = function(id) {
+            cartRegistry = cartRegistry.filter(i => i.id !== id);
+            renderCartChanges();
+        }
+
+        function renderCartChanges() {
+            cartItemsBox.innerHTML = '';
+            if(cartRegistry.length === 0) {
+                cartItemsBox.innerHTML = '<p class="empty-text">Your bag is empty.</p>';
+                priceTotalDisplay.innerText = '$0.00';
+                cartCounter.style.display = 'none';
+                return;
+            }
+
+            let computedSum = 0;
+            let counterTotal = 0;
+
+            cartRegistry.forEach(item => {
+                computedSum += (item.price * item.quantity);
+                counterTotal += item.quantity;
+
+                const itemElement = document.createElement('div');
+                itemElement.className = 'cart-item';
+                itemElement.innerHTML = `
+                    <img src="${item.img}" class="cart-img">
+                    <div class="cart-details">
+                        <h4>${item.name}</h4>
+                        <p>$${(item.price * item.quantity).toFixed(2)}</p>
+                        <div class="qty-controls">
+                            <button class="qty-input-btn" onclick="alterQty('${item.id}', -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="qty-input-btn" onclick="alterQty('${item.id}', 1)">+</button>
+                            <button class="trash-btn" onclick="dropCartItem('${item.id}')"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+                `;
+                cartItemsBox.appendChild(itemElement);
+            });
+
+            priceTotalDisplay.innerText = `$${computedSum.toFixed(2)}`;
+            cartCounter.innerText = counterTotal;
+            cartCounter.style.display = 'block';
+        }
+
+        // Initialize Store with base data
+        generateCatalog(productsDatabase);
+    </script>
+</body>
+</html>
